@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Çıkma Teklifi</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* İlk ekran pembe degrade */
+    #firstScreen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .letter-container {
+      position: relative;
+      width: 90%;
+      max-width: 300px;
+      height: auto;
+      aspect-ratio: 5/3;
+      cursor: pointer;
+      perspective: 1000px;
+      animation: swing 3s infinite ease-in-out;
+    }
+
+    .letter {
+      width: 100%;
+      height: 100%;
+      background: #fffbe6;
+      border: 2px solid #f06;
+      border-radius: 15px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.8s ease;
+      z-index: 5;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ffd4d4;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      z-index: 1;
+    }
+
+    .letter-text {
+      position: absolute;
+      bottom: 10%;
+      width: 100%;
+      text-align: center;
+      font-weight: bold;
+      color: #f06;
+      font-size: 20px;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      z-index: 2;
+    }
+
+    .inner-paper {
+      position: absolute;
+      width: 85%;
+      min-height: 150px;
+      background: #fffdf0;
+      border: 1px solid #f6c;
+      border-radius: 10px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      top: 7%;
+      left: 7.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 10px;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 1s ease-in-out;
+      font-size: 16px;
+      line-height: 1.4;
+      color: #c00;
+      z-index: 10;
+    }
+
+    .inner-paper button {
+      margin-top: 10px;
+      width: 60%;
+      max-width: 140px;
+      padding: 8px 0;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .yes-btn { background-color: #f06; color: #fff; }
+    .no-btn { background-color: #ccc; color: #333; }
+
+    .error-text {
+      margin-top: 5px;
+      color: red;
+      font-weight: bold;
+      font-size: 14px;
+      display: none;
+    }
+
+    @keyframes swing {
+      0% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+      100% { transform: rotate(-4deg); }
+    }
+
+    /* Kutlama ekranı */
+    #celebrationScreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3aGE1b3oybmgzM2Ntc2J4bnUyb3R0MTlra2JweHllZHcwcDFzYmQ3OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/HQwaRf9V1UXcY/giphy.gif') center/cover no-repeat;
+      z-index: 100;
+      display: none;
+      overflow: hidden;
+    }
+
+    #celebrationText {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 36px;
+      font-weight: bold;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+      text-align: center;
+      z-index: 101;
+    }
+
+    .confetti, .heart {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+
+    .confetti { background-color: #f06; }
+    .heart {
+      background-color: pink;
+      width: 12px;
+      height: 12px;
+      clip-path: polygon(50% 0%, 61% 12%, 75% 12%, 84% 22%, 84% 35%, 50% 100%, 16% 35%, 16% 22%, 25% 12%, 39% 12%);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media(max-width: 500px){
+      .letter-text { font-size: 18px; }
+      .inner-paper { font-size: 14px; }
+      .inner-paper button { font-size: 14px; }
+      .error-text { font-size: 12px; }
+      #celebrationText { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- İlk ekran -->
+  <div id="firstScreen">
+    <div class="letter-container" onclick="openLetter()">
+      <div class="letter" id="letter">
+        <div class="letter-text">Yeni bir mektubun var!</div>
+      </div>
+      <div class="inner-paper" id="innerPaper">
+        Dünya döndükçe ve beden can taşıdıkça seni sevmeye yemin ediyorum.<br>
+        Beni sevip ömrümü ömrüne hediye etmeme müsaade eder misin?
+        <button class="yes-btn" onclick="loveYes(event)">Evet</button>
+        <button class="no-btn" onclick="loveNo(event)">Hayır</button>
+        <div class="error-text" id="errorText">Error! Böyle bir seçenek bulunamadı 😅</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kutlama ekranı -->
+  <div id="celebrationScreen">
+    <div id="celebrationText">Seni sonsuza dek seveceğim...</div>
+  </div>
+
+  <script>
+    function openLetter() {
+      const letter = document.getElementById('letter');
+      const paper = document.getElementById('innerPaper');
+      letter.style.opacity = 0;
+      letter.style.transform = 'scale(0.5)';
+      setTimeout(() => {
+        paper.style.opacity = 1;
+        paper.style.transform = 'scale(1)';
+      }, 500);
+    }
+
+    function loveNo(e) {
+      e.stopPropagation();
+      const errorText = document.getElementById('errorText');
+      errorText.style.display = 'block';
+    }
+
+    function loveYes(e) {
+      e.stopPropagation();
+      document.getElementById('firstScreen').style.display = 'none';
+      const screen = document.getElementById('celebrationScreen');
+      screen.style.display = 'block';
+      createConfettiAndHearts(screen);
+    }
+
+    function createConfettiAndHearts(container) {
+      setInterval(() => {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.animationDuration = (Math.random()*3 + 2) + 's';
+        container.appendChild(confetti);
+        setTimeout(()=> confetti.remove(), 5000);
+
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (Math.random()*3 + 2) + 's';
+        container.appendChild(heart);
+        setTimeout(()=> heart.remove(), 5000);
+      }, 200);
+    }
+  </script>
+</body>
+</html>
